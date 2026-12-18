@@ -1,9 +1,10 @@
-import React from 'react'
+
 import { useLocation,Link ,Navigate} from 'react-router'
+import type { OrderInfo } from '../type'
 
 const DonePage = () => {
   const location = useLocation()
-  const order = location.state
+  const order = location.state as OrderInfo | null 
   
   if(!order){
     return <Navigate to="/" replace />
