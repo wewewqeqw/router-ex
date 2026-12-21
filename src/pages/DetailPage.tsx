@@ -1,14 +1,12 @@
 import  { useState } from 'react'
 import { useParams, Link ,useNavigate} from 'react-router'
 import { menus } from '../data/menus'
-import type { Menu } from '../type'
+import {useCart} from '../contexts/CartContext'
 
-type DetailPageProps={
-  onAdd:(menu:Menu,count:number)=>void
-}
 
-const DetailPage = ({onAdd}:DetailPageProps) => {
+const DetailPage = () => {
   const { id } = useParams()
+  const {addToCart}=useCart()
   const [count, setCount]=useState(1)
   const navigate=useNavigate()
   const menu = menus.find((m) => m.id == Number(id))
@@ -21,7 +19,7 @@ const DetailPage = ({onAdd}:DetailPageProps) => {
     )
   }
   const handleAdd=()=>{
-    onAdd(menu,count)
+    addToCart(menu,count)
     navigate('/cart')
   }
   return (
